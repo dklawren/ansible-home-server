@@ -1,0 +1,15 @@
+---
+- name: Enable and start required services
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+  loop: "{{ services_enabled }}"
+
+- name: Disable and stop unwanted services
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    enabled: false
+    state: stopped
+  loop: "{{ services_disabled }}"
+  when: services_disabled | length > 0

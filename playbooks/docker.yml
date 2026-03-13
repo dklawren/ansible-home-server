@@ -1,0 +1,7 @@
+---
+# Standalone playbook to install and configure Docker CE.
+# Usage: ansible-playbook playbooks/docker.yml
+- name: Install and configure Docker CE
+  hosts: homeserver
+  roles:
+    - docker

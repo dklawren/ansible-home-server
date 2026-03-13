@@ -1,0 +1,24 @@
+---
+- name: Ensure users exist with correct groups and shell
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    groups: "{{ item.groups | default([]) }}"
+    append: true
+    shell: "{{ item.shell | default('/bin/bash') }}"
+    state: present
+  loop: "{{ server_users }}"
+
+- name: Grant passwordless sudo to wheel group users
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/wheel-nopasswd
+    content: "%wheel ALL=(ALL) NOPASSWD: ALL\n"
+    mode: "0440"
+    validate: visudo -cf %s
+
+- name: Deploy SSH authorized keys for users
+  ansible.posix.authorized_key:
+    user: "{{ item.name }}"
+    key: "{{ item.ssh_key }}"
+    state: present
+  loop: "{{ server_users }}"
+  when: item.ssh_key is defined

@@ -1,0 +1,49 @@
+---
+- name: Set hostname
+  ansible.builtin.hostname:
+    name: "{{ server_hostname }}"
+
+- name: Set timezone
+  community.general.timezone:
+    name: "{{ server_timezone }}"
+
+- name: Install base packages
+  ansible.builtin.dnf:
+    name: "{{ common_packages }}"
+    state: present
+
+- name: Install dnf5-plugin-automatic for unattended security updates
+  ansible.builtin.dnf:
+    name: dnf5-plugin-automatic
+    state: present
+  register: dnf_automatic_install
+
+- name: Deploy dnf5-automatic configuration
+  ansible.builtin.template:
+    src: dnf-automatic.conf.j2
+    dest: /etc/dnf/automatic.conf
+    owner: root
+    group: root
+    mode: "0644"
+  when: dnf_automatic_install is succeeded
+  notify: Restart dnf-automatic timer
+
+- name: Enable dnf5-automatic timer
+  ansible.builtin.systemd:
+    name: dnf5-automatic.timer
+    enabled: true
+    state: started
+  when: dnf_automatic_install is succeeded
+
+- name: Enable and start firewalld
+  ansible.builtin.systemd:
+    name: firewalld
+    enabled: true
+    state: started
+
+- name: Allow SSH through firewall
+  ansible.posix.firewalld:
+    service: ssh
+    permanent: true
+    state: enabled
+    immediate: true

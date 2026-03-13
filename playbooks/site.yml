@@ -1,0 +1,11 @@
+---
+# Master playbook — runs every role in order.
+# Usage: ansible-playbook playbooks/site.yml
+- name: Full homeserver configuration
+  hosts: homeserver
+  roles:
+    - common
+    - packages
+    - users
+    - services
+    - docker

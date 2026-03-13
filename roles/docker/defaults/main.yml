@@ -1,0 +1,15 @@
+---
+# Fedora release to use for Docker CE packages.
+# Docker CE doesn't always publish packages for the latest Fedora release.
+# Set this to the highest Fedora version that Docker CE currently supports.
+docker_repo_releasever: "42"
+
+docker_packages:
+  - docker-ce
+  - docker-ce-cli
+  - containerd.io
+  - docker-buildx-plugin
+  - docker-compose-plugin
+
+# Users to add to the docker group (allows running docker without sudo)
+docker_users: []

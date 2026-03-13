@@ -1,0 +1,7 @@
+---
+# Manage users only (fast targeted run).
+# Usage: ansible-playbook playbooks/users.yml
+- name: Manage server users
+  hosts: homeserver
+  roles:
+    - users

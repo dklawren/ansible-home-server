@@ -1,0 +1,19 @@
+---
+# Base packages installed on every host
+common_packages:
+  - vim
+  - git
+  - curl
+  - wget
+  - htop
+  - tmux
+  - bash-completion
+  - net-tools
+  - bind-utils
+  - rsync
+  - unzip
+  - policycoreutils-python-utils  # semanage / audit2allow
+
+# DNF automatic updates config
+dnf_automatic_apply_updates: true
+dnf_automatic_emit_via: stdio    # or 'email' if you configure mail

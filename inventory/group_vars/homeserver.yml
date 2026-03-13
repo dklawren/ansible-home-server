@@ -1,0 +1,13 @@
+---
+# Timezone for the server
+server_timezone: America/New_York
+
+# Hostname to set on the machine
+server_hostname: homeserver
+
+# Primary admin user
+admin_user: dkl
+
+# Docker: add admin user to the docker group
+docker_users:
+  - "{{ admin_user }}"

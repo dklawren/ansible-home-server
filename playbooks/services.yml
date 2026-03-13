@@ -1,0 +1,7 @@
+---
+# Manage systemd services only.
+# Usage: ansible-playbook playbooks/services.yml
+- name: Manage server services
+  hosts: homeserver
+  roles:
+    - services

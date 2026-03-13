@@ -1,0 +1,12 @@
+---
+- name: Install extra packages
+  ansible.builtin.dnf:
+    name: "{{ extra_packages }}"
+    state: present
+  when: extra_packages | length > 0
+
+- name: Remove unwanted packages
+  ansible.builtin.dnf:
+    name: "{{ packages_absent }}"
+    state: absent
+  when: packages_absent | length > 0

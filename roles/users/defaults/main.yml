@@ -1,0 +1,12 @@
+---
+# List of users to manage on the server.
+# Each entry supports: name, groups, shell, ssh_key (optional), sudo (bool)
+server_users:
+  - name: dkl
+    groups:
+      - wheel    # grants sudo on Fedora
+    shell: /bin/bash
+    sudo: true
+    # ssh_key: "ssh-ed25519 AAAA... dkl@workstation"
+    # Uncomment and fill in your public key to have Ansible manage it.
+    # You can get it with: cat ~/.ssh/id_ed25519.pub

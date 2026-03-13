@@ -1,0 +1,12 @@
+---
+# Systemd services to enable and start
+services_enabled:
+  - sshd
+  - firewalld
+
+# Systemd services to disable and stop
+services_disabled: []
+  # Examples:
+  # - bluetooth
+  # - cups        # printing — not needed on headless server
+  # - avahi-daemon
