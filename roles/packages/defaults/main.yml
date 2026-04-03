@@ -1,16 +1,23 @@
 ---
 # Extra packages to install beyond common baseline.
 # Add to this list as your server's purpose grows.
-extra_packages: []
+extra_packages:
   # Examples:
-  # - podman          # container runtime
-  # - podman-compose
-  # - cockpit         # web-based server management UI
-  # - cockpit-podman
-  # - samba           # file sharing
-  # - nfs-utils       # NFS server/client
-  # - syncthing       # file sync
-  # - wireguard-tools # VPN
+  - cockpit-composer
+  - cockpit-files
+  - cockpit-machines
+  - cockpit-podman
+  - cockpit-podman
+  - cockpit         # web-based server management UI
+  - nfs-utils       # NFS server/client
+  - onedrive
+  - podman-compose
+  - podman          # container runtime
+  - samba           # file sharing
+  - syncthing       # file sync
+  - wireguard-tools # VPN
+  - openscap-scanner
+  - scap-security-guide
 
 # Packages to remove
 packages_absent: []

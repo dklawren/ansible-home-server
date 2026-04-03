@@ -14,6 +14,12 @@ common_packages:
   - unzip
   - policycoreutils-python-utils  # semanage / audit2allow
 
+# DNF main configuration (/etc/dnf/dnf.conf)
+dnf_defaultyes: true
+dnf_max_parallel_downloads: 10
+dnf_fastestmirror: true
+dnf_keepcache: true
+
 # DNF automatic updates config
 dnf_automatic_apply_updates: true
 dnf_automatic_emit_via: stdio    # or 'email' if you configure mail

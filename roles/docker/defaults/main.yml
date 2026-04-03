@@ -2,7 +2,7 @@
 # Fedora release to use for Docker CE packages.
 # Docker CE doesn't always publish packages for the latest Fedora release.
 # Set this to the highest Fedora version that Docker CE currently supports.
-docker_repo_releasever: "42"
+docker_repo_releasever: "44"
 
 docker_packages:
   - docker-ce

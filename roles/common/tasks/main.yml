@@ -7,6 +7,19 @@
   community.general.timezone:
     name: "{{ server_timezone }}"
 
+- name: Configure DNF main settings
+  community.general.ini_file:
+    path: /etc/dnf/dnf.conf
+    section: main
+    option: "{{ item.option }}"
+    value: "{{ item.value }}"
+    mode: "0644"
+  loop:
+    - { option: defaultyes,             value: "{{ dnf_defaultyes | string | title }}" }
+    - { option: max_parallel_downloads, value: "{{ dnf_max_parallel_downloads }}" }
+    - { option: fastestmirror,          value: "{{ dnf_fastestmirror | string | title }}" }
+    - { option: keepcache,              value: "{{ dnf_keepcache | string | title }}" }
+
 - name: Install base packages
   ansible.builtin.dnf:
     name: "{{ common_packages }}"
@@ -44,6 +57,13 @@
 - name: Allow SSH through firewall
   ansible.posix.firewalld:
     service: ssh
+    permanent: true
+    state: enabled
+    immediate: true
+
+- name: Allow Syncthing GUI/API port through firewall
+  ansible.posix.firewalld:
+    port: 8384/tcp
     permanent: true
     state: enabled
     immediate: true
